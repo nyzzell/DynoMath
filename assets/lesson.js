@@ -64,11 +64,8 @@
     } else {
       btn.dataset.state = 'no';
       if (correctBtn) correctBtn.dataset.state = 'ok';
-      why.innerHTML = '<b>الإجابة الصح:</b> ' + correctBtn.innerHTML +
-        '<span class="why-line">' + (o.why || '') + '</span>';
-      why.className = 'why is-no';
-      why.hidden = false;
-      speak((current.reteach || '') || (o.why || ''));
+      why.hidden = true;
+      speak(((o.why || '') + ' ' + (current.reteach || '')).trim());
       if (mode === 'main' && current.retry) {
         after = function () { show(current.retry, true); };
         next.textContent = 'فهمت، جرّب سؤال تاني';

@@ -57,7 +57,7 @@ b{font-weight:800}
   background-position:0 0;
   image-rendering:pixelated;
 }
-.dyno-sm{width:132px}
+.dyno-sm{width:118px}
 .hint{font-size:13.5px;color:var(--muted);margin:2px 0 14px}
 .hero h1{margin-bottom:12px}
 .hero .lede{margin-bottom:20px}
@@ -71,7 +71,7 @@ b{font-weight:800}
   box-shadow:0 2px 0 var(--brand-dark);
 }
 .btn:active{transform:translateY(1px);box-shadow:none}
-.btn-next{display:block;width:100%;margin-top:14px}
+.btn-next{display:block;width:100%;margin-top:12px}
 
 /* blocks */
 .block{padding-top:30px}
@@ -108,23 +108,23 @@ b{font-weight:800}
 
 /* lesson */
 .lesson{padding-top:18px;padding-bottom:40px}
-.talk{display:flex;align-items:flex-start;gap:12px;margin-bottom:18px}
+.talk{display:flex;align-items:flex-start;gap:12px;margin-bottom:12px}
 .bubble{
   position:relative;margin:0;flex:1;background:var(--card);border:1px solid var(--line);
-  border-radius:16px;padding:12px 14px;font-size:16px;min-height:52px;color:#33244d;
+  border-radius:16px;padding:10px 14px;font-size:15.5px;line-height:1.6;min-height:52px;color:#33244d;
 }
 .bubble::before{
   content:"";position:absolute;top:18px;right:-7px;width:12px;height:12px;
   background:var(--card);border-right:1px solid var(--line);border-bottom:1px solid var(--line);
   transform:rotate(-45deg);
 }
-.qcard{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px}
+.qcard{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:14px}
 .progress{font-size:13px;color:var(--muted);margin:0 0 4px;font-weight:700}
 .prompt{font-size:22px;margin:0 0 6px;line-height:1.5;display:flex;align-items:center;flex-wrap:wrap;gap:4px 6px}
 .prompt .frac{font-size:28px}
-.options{display:grid;gap:10px;margin-top:14px}
+.options{display:grid;gap:8px;margin-top:12px}
 .opt{
-  display:flex;align-items:center;justify-content:center;width:100%;min-height:58px;padding:8px 16px;text-align:center;
+  display:flex;align-items:center;justify-content:center;width:100%;min-height:52px;padding:6px 16px;text-align:center;
   border:2px solid var(--line);border-radius:14px;background:#fff;color:var(--ink);
   font:inherit;font-size:19px;font-weight:800;cursor:pointer;
   -webkit-tap-highlight-color:transparent;
