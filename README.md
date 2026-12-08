@@ -1,5 +1,7 @@
 # DynoMath — داينو ماث
 
+**لايف:** https://nyzzell.github.io/DynoMath/ — من ريبو `nyzzell/DynoMath` (public)، GitHub Pages من فرع `main` والروت.
+
 موقع داينو ماث: صفحة تعريف + شاشة درس. HTML و CSS و JS عاديين، من غير أي framework، من غير npm، ومن غير build step. الملفات بتشتغل زي ما هي.
 
 ## الملفات
@@ -86,5 +88,5 @@ git clone https://github.com/nyzzell/DynoMath.git
 cd DynoMath && git add . && git commit -m "DynoMath v1" && git push
 ```
 
-وبعدها GitHub → Settings → Pages → Deploy from a branch → `main` / `/ (root)`.
+الريبو بقى public وPages متشغّل من `main` / `/ (root)`، فأي push على `main` بينشر الموقع تلقائيًا.
 ملحوظة: Pages على ريبو private محتاج خطة مدفوعة؛ على ريبو public بيشتغل مجانًا.
