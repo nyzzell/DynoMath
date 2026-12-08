@@ -118,7 +118,7 @@ window.LESSON = {
     {
       id: 'q3',
       prompt: 'الشبكة دي وحدة كاملة. اتلوّن فيها 3 أعمدة كاملة و4 مربعات صغيرة كمان. إيه العدد العشري اللي بيوصّف التلوين؟',
-      visual: { type: 'grids', grids: [ { full: 3, extra: 4, label: '3 أعمدة + 4 مربعات' } ] },
+      visual: { type: 'grids', grids: [ { full: 3, extra: 4 } ] },
       options: [
         { label: '0.34', correct: true,
           why: 'صح. 3 أعمدة = 3 أعشار، و4 مربعات = 4 أجزاء من مئة. يبقى 0.34.' },
