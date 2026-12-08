@@ -120,7 +120,7 @@ b{font-weight:800}
 }
 .qcard{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:14px}
 .progress{font-size:13px;color:var(--muted);margin:0 0 4px;font-weight:700}
-.prompt{font-size:22px;margin:0 0 6px;line-height:1.5;display:flex;align-items:center;flex-wrap:wrap;gap:4px 6px}
+.prompt{font-size:22px;margin:0 0 6px;line-height:1.5}
 .prompt .frac{font-size:28px}
 .options{display:grid;gap:8px;margin-top:12px}
 .opt{
