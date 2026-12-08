@@ -159,3 +159,22 @@ b{font-weight:800}
   .dyno-btn{transition:transform .15s ease}
   .dyno-btn:active{transform:scale(.98)}
 }
+
+/* الدرس: سطر المنهج + رسومات الشرح (شبكات وقيمة المراتب) */
+.lesson-meta{font-size:12px;color:var(--muted);margin:0 0 8px;font-weight:700;line-height:1.5}
+.visual{display:flex;justify-content:center;margin:0 0 10px}
+.gridrow{display:flex;gap:10px;justify-content:center;align-items:flex-start;flex-wrap:wrap}
+.gridbox{display:flex;flex-direction:column;align-items:center;gap:5px}
+.grid-label{font-size:12px;color:var(--muted);margin:0;font-weight:700;text-align:center}
+.grid{
+  display:grid;grid-template-columns:repeat(10,1fr);
+  width:126px;aspect-ratio:1/1;background:#fff;
+  border:2px solid var(--brand);border-radius:5px;overflow:hidden;
+}
+.grid i{display:block;box-shadow:inset 0 0 0 .5px #ece3fa}
+.grid i.on{background:var(--brand)}
+.places{display:flex;align-items:flex-end;direction:ltr;background:#fff;border:1px solid var(--line);border-radius:12px;padding:6px 8px}
+.places .pcell{display:flex;flex-direction:column;align-items:center;min-width:56px;padding:0 3px 2px;border-bottom:2px solid var(--line)}
+.places .pcell b{font-size:25px;line-height:1.15;font-variant-numeric:tabular-nums}
+.places .pcell i{font-style:normal;font-size:11px;color:var(--muted);line-height:1.35;text-align:center;white-space:nowrap}
+.places .pdot{font-size:25px;font-weight:800;line-height:1.15;padding:0 1px 4px}
