@@ -180,8 +180,8 @@ b{font-weight:800}
 }
 .grid i{display:block;box-shadow:inset 0 0 0 .5px #ece3fa}
 .grid i.on{background:var(--brand)}
-.places{display:flex;align-items:flex-end;direction:ltr;background:#fff;border:1px solid var(--line);border-radius:12px;padding:6px 8px}
-.places .pcell{display:flex;flex-direction:column;align-items:center;min-width:56px;padding:0 3px 2px;border-bottom:2px solid var(--line)}
-.places .pcell b{font-size:25px;line-height:1.15;font-variant-numeric:tabular-nums}
-.places .pcell i{font-style:normal;font-size:11px;color:var(--muted);line-height:1.35;text-align:center;white-space:nowrap}
-.places .pdot{font-size:25px;font-weight:800;line-height:1.15;padding:0 1px 4px}
+.places{display:flex;align-items:flex-end;justify-content:center;direction:ltr;gap:5px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:6px 8px}
+.places .pcell{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;width:68px;padding:0 0 3px;border-bottom:2px solid var(--line)}
+.places .pcell b{font-size:24px;line-height:1.15;font-variant-numeric:tabular-nums}
+.places .pcell i{display:block;width:100%;font-style:normal;font-size:10.5px;color:var(--muted);line-height:1.3;text-align:center;white-space:normal}
+.places .pdot{font-size:24px;font-weight:800;line-height:1.15;padding:0 0 4px}
