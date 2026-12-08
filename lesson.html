@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>درس تجريبي — داينو ماث</title>
+<meta name="description" content="درس تجريبي في جمع الكسور مع داينو.">
+<meta name="theme-color" content="#f7f3ff">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%236d3fbf'/%3E%3Ccircle cx='12' cy='15' r='3.2' fill='%23fff'/%3E%3Ccircle cx='21' cy='15' r='3.2' fill='%23fff'/%3E%3Ccircle cx='12' cy='15' r='1.5' fill='%23231636'/%3E%3Ccircle cx='21' cy='15' r='1.5' fill='%23231636'/%3E%3Cpath d='M12 22q4 3 8 0' stroke='%23fff' stroke-width='2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body class="lesson-page">
+
+<header class="bar">
+  <div class="wrap bar-in">
+    <a class="bar-back" href="index.html">→ الرئيسية</a>
+    <span class="bar-title" id="lessonTitle">درس تجريبي</span>
+    <span class="score" id="score" aria-live="polite">النقط <b>0</b></span>
+  </div>
+</header>
+
+<main class="wrap lesson">
+
+  <div class="talk">
+    <span class="dyno dyno-sm" data-dyno role="img" aria-label="داينو"></span>
+    <p class="bubble" id="say" aria-live="polite"></p>
+  </div>
+
+  <section class="qcard" id="qcard" hidden>
+    <p class="progress" id="progress"></p>
+    <h1 class="prompt" id="prompt"></h1>
+    <div class="options" id="options"></div>
+    <p class="why" id="why" hidden></p>
+    <button class="btn btn-next" id="next" type="button" hidden></button>
+  </section>
+
+  <section class="qcard done" id="done" hidden>
+    <h1 class="prompt" id="doneTitle"></h1>
+    <p class="lede" id="doneText"></p>
+    <a class="btn" href="index.html">رجوع للرئيسية</a>
+  </section>
+
+</main>
+
+<script src="assets/lesson-data.js" defer></script>
+<script src="assets/app.js" defer></script>
+<script src="assets/lesson.js" defer></script>
+</body>
+</html>

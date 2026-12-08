@@ -1,0 +1,21 @@
+# macOS / Windows
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# محررات
+.vscode/
+.idea/
+*.swp
+
+# لوجات وملفات مؤقتة
+*.log
+*.tmp
+.cache/
+
+# مش مستخدمين npm خالص، بس لو حد جرّب
+node_modules/
+package-lock.json
+
+# ملفات الشيت الوسطية من tools/make-sprite.py
+tools/out/
