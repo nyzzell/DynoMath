@@ -81,6 +81,7 @@
   /* ---------- الأسئلة ---------- */
   function show(q, isRetry) {
     current = q;
+    qcard.className = 'qcard';
     mode = isRetry ? 'retry' : 'main';
     asked += 1;
     stepcard.hidden = true;
@@ -109,6 +110,7 @@
 
   function answer(o, btn) {
     lock();
+    qcard.className = 'qcard is-answered';
     var btns = options.querySelectorAll('.opt');
     var correctBtn = null;
     for (var i = 0; i < btns.length; i++) {

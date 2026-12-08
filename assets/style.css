@@ -107,7 +107,7 @@ b{font-weight:800}
 .foot p{font-size:13.5px;color:var(--muted);margin:0}
 
 /* lesson */
-.lesson{padding-top:18px;padding-bottom:40px}
+.lesson{padding-top:14px;padding-bottom:24px}
 .talk{display:flex;align-items:flex-start;gap:12px;margin-bottom:12px}
 .bubble{
   position:relative;margin:0;flex:1;background:var(--card);border:1px solid var(--line);
@@ -118,7 +118,7 @@ b{font-weight:800}
   background:var(--card);border-right:1px solid var(--line);border-bottom:1px solid var(--line);
   transform:rotate(-45deg);
 }
-.qcard{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:14px}
+.qcard{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:12px 14px}
 .progress{font-size:13px;color:var(--muted);margin:0 0 4px;font-weight:700}
 .prompt{font-size:22px;margin:0 0 6px;line-height:1.5}
 .prompt .frac{font-size:28px}
@@ -160,15 +160,22 @@ b{font-weight:800}
   .dyno-btn:active{transform:scale(.98)}
 }
 
+/* الحالة بعد الإجابة: نضغط المساحة عشان السؤال والاختيارات وزر الكمل يفضلوا على شاشة واحدة */
+.qcard.is-answered .grid{width:92px}
+.qcard.is-answered .prompt{font-size:19px;margin-bottom:4px}
+.qcard.is-answered .options{gap:6px;margin-top:8px}
+.qcard.is-answered .opt{min-height:46px;font-size:17px}
+.qcard.is-answered .visual{margin-bottom:4px}
+
 /* الدرس: سطر المنهج + رسومات الشرح (شبكات وقيمة المراتب) */
 .lesson-meta{font-size:12px;color:var(--muted);margin:0 0 8px;font-weight:700;line-height:1.5}
-.visual{display:flex;justify-content:center;margin:0 0 10px}
+.visual{display:flex;justify-content:center;margin:0 0 6px}
 .gridrow{display:flex;gap:10px;justify-content:center;align-items:flex-start;flex-wrap:wrap}
 .gridbox{display:flex;flex-direction:column;align-items:center;gap:5px}
 .grid-label{font-size:12px;color:var(--muted);margin:0;font-weight:700;text-align:center}
 .grid{
   display:grid;grid-template-columns:repeat(10,1fr);
-  width:126px;aspect-ratio:1/1;background:#fff;
+  width:112px;aspect-ratio:1/1;background:#fff;
   border:2px solid var(--brand);border-radius:5px;overflow:hidden;
 }
 .grid i{display:block;box-shadow:inset 0 0 0 .5px #ece3fa}
