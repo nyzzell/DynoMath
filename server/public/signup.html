@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>تسجيل حساب — دينو ماث</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header class="site-head">
+  <div class="wrap head-inner">
+    <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">◈</span> دينو ماث</a>
+    <nav class="head-nav" aria-label="روابط">
+      <a href="/login.html">دخول</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap narrow">
+  <div class="card">
+    <h1 class="card-title">تسجيل حساب الطالب</h1>
+    <p class="muted">املا البيانات، وبعدها الحساب بيستنى تأكيد الدفع قبل ما الدروس تفتح.</p>
+
+    <p class="alert alert-bad" id="error" hidden></p>
+
+    <form id="signup-form" novalidate>
+      <label class="field">
+        <span class="label">اسم الطالب</span>
+        <input class="input" type="text" name="student_name" autocomplete="name" maxlength="60" required>
+      </label>
+
+      <label class="field">
+        <span class="label">اسم ولي الأمر</span>
+        <input class="input" type="text" name="parent_name" autocomplete="name" maxlength="60" required>
+      </label>
+
+      <div class="grid-2">
+        <label class="field">
+          <span class="label">موبايل الطالب</span>
+          <input class="input ltr" type="tel" name="student_phone" inputmode="numeric" placeholder="01xxxxxxxxx" maxlength="15" required>
+          <span class="hint">11 رقم، بيبدأ بـ 010 أو 011 أو 012 أو 015</span>
+        </label>
+
+        <label class="field">
+          <span class="label">موبايل ولي الأمر</span>
+          <input class="input ltr" type="tel" name="parent_phone" inputmode="numeric" placeholder="01xxxxxxxxx" maxlength="15" required>
+          <span class="hint">رقم تاني للتواصل وتأكيد الدفع</span>
+        </label>
+      </div>
+
+      <label class="field">
+        <span class="label">الصف</span>
+        <select class="input" name="grade" required>
+          <option value="" selected disabled>اختار الصف</option>
+          <option value="4">الرابع الابتدائي</option>
+          <option value="5">الخامس الابتدائي</option>
+          <option value="6">السادس الابتدائي</option>
+        </select>
+      </label>
+
+      <label class="field">
+        <span class="label">الباسورد</span>
+        <input class="input ltr" type="password" name="password" autocomplete="new-password" minlength="6" required>
+        <span class="hint">6 حروف أو أرقام على الأقل</span>
+      </label>
+
+      <button class="btn btn-block" type="submit" id="submit-btn">تسجيل</button>
+    </form>
+  </div>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap foot-inner">
+    <span class="brand">دينو ماث</span>
+    <p>نسخة محلية · ديسمبر ٢٠٢٦</p>
+  </div>
+</footer>
+
+<script>
+const form = document.getElementById('signup-form');
+const errorBox = document.getElementById('error');
+const submitBtn = document.getElementById('submit-btn');
+
+form.addEventListener('submit', async (event) => {
+  event.preventDefault();
+  errorBox.hidden = true;
+  submitBtn.disabled = true;
+  submitBtn.textContent = 'بنسجل...';
+
+  const data = Object.fromEntries(new FormData(form).entries());
+  try {
+    const res = await fetch('/api/signup', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(data)
+    });
+    const body = await res.json();
+    if (!res.ok || !body.ok) {
+      errorBox.textContent = body.error || 'حصلت مشكلة، جرّب تاني.';
+      errorBox.hidden = false;
+      submitBtn.disabled = false;
+      submitBtn.textContent = 'تسجيل';
+      return;
+    }
+    window.location.href = '/waiting.html';
+  } catch (err) {
+    errorBox.textContent = 'مش قادرين نوصل للسيرفر. اتأكد إنه شغال وجرّب تاني.';
+    errorBox.hidden = false;
+    submitBtn.disabled = false;
+    submitBtn.textContent = 'تسجيل';
+  }
+});
+</script>
+</body>
+</html>

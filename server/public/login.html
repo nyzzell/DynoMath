@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>دخول — دينو ماث</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header class="site-head">
+  <div class="wrap head-inner">
+    <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">◈</span> دينو ماث</a>
+    <nav class="head-nav" aria-label="روابط">
+      <a href="/signup.html">تسجيل حساب</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap narrow">
+  <div class="card">
+    <h1 class="card-title">دخول الطالب</h1>
+    <p class="muted">بموبايل الطالب والباسورد.</p>
+
+    <p class="alert alert-bad" id="error" hidden></p>
+
+    <form id="login-form" novalidate>
+      <label class="field">
+        <span class="label">موبايل الطالب</span>
+        <input class="input ltr" type="tel" name="student_phone" inputmode="numeric" placeholder="01xxxxxxxxx" maxlength="15" required>
+      </label>
+      <label class="field">
+        <span class="label">الباسورد</span>
+        <input class="input ltr" type="password" name="password" autocomplete="current-password" required>
+      </label>
+      <button class="btn btn-block" type="submit" id="submit-btn">دخول</button>
+    </form>
+  </div>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap foot-inner">
+    <span class="brand">دينو ماث</span>
+    <p>نسخة محلية · ديسمبر ٢٠٢٦</p>
+  </div>
+</footer>
+
+<script>
+const form = document.getElementById('login-form');
+const errorBox = document.getElementById('error');
+const submitBtn = document.getElementById('submit-btn');
+
+form.addEventListener('submit', async (event) => {
+  event.preventDefault();
+  errorBox.hidden = true;
+  submitBtn.disabled = true;
+  submitBtn.textContent = 'بندخل...';
+
+  const data = Object.fromEntries(new FormData(form).entries());
+  try {
+    const res = await fetch('/api/login', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(data)
+    });
+    const body = await res.json();
+    if (!res.ok || !body.ok) {
+      errorBox.textContent = body.error || 'حصلت مشكلة، جرّب تاني.';
+      errorBox.hidden = false;
+      submitBtn.disabled = false;
+      submitBtn.textContent = 'دخول';
+      return;
+    }
+    window.location.href = body.access === 'active' ? '/lessons.html' : '/waiting.html';
+  } catch (err) {
+    errorBox.textContent = 'مش قادرين نوصل للسيرفر. اتأكد إنه شغال وجرّب تاني.';
+    errorBox.hidden = false;
+    submitBtn.disabled = false;
+    submitBtn.textContent = 'دخول';
+  }
+});
+</script>
+</body>
+</html>

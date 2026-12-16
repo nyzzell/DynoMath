@@ -1,0 +1,15 @@
+{
+  "name": "dynomath-backend",
+  "version": "0.1.0",
+  "description": "دينو ماث — أول جزء من الباك اند: حساب طالب، تسجيل دخول، وتفعيل من صفحة الأدمن",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "license": "UNLICENSED",
+  "private": true,
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "express": "^4.22.3"
+  }
+}
