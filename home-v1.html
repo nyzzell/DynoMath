@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>دينو ماث — ماث الابتدائي بشرح داينو</title>
+<meta name="description" content="دينو ماث: شرح ماث للمرحلة الابتدائية مع داينو، أسئلة بتتصحح على طول، وتقرير أسبوعي لولي الأمر.">
+<style>
+*,*::before,*::after{box-sizing:border-box}
+:root{
+  --ink:#1e1a2e; --ink2:#4d4763; --ink3:#7d7692;
+  --purple:#6c3ad1; --purple-d:#4b1fa0; --purple-l:#f1eafd;
+  --paper:#fdfcf9; --card:#fff; --line:#e8e3f2;
+  --gold:#ffc94d; --green:#1f9d63; --red:#d94a3d;
+}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; background:var(--paper); color:var(--ink);
+  font-family:system-ui,-apple-system,"Segoe UI",Tahoma,"Noto Sans Arabic","Noto Kufi Arabic",Arial,sans-serif;
+  font-size:17px; line-height:1.75;
+}
+.wrap{max-width:1080px; margin:0 auto; padding:0 40px}
+h1,h2,h3{margin:0; line-height:1.3; font-weight:800; letter-spacing:-.005em}
+p{margin:0 0 14px}
+a{color:inherit}
+
+/* ---------- header ---------- */
+.site-head{border-bottom:1px solid var(--line); background:var(--paper)}
+.head-inner{display:flex; align-items:center; justify-content:space-between; gap:24px; padding-top:20px; padding-bottom:20px}
+.brand{display:inline-flex; align-items:center; gap:10px; font-weight:800; font-size:1.12rem; text-decoration:none}
+.brand-mark{display:inline-grid; place-items:center; width:30px; height:30px; border-radius:9px; background:var(--purple); color:#fff; font-size:.95rem; line-height:1}
+.head-nav{display:flex; align-items:center; gap:26px}
+.head-nav a{color:var(--ink2); text-decoration:none; font-size:.97rem; font-weight:600}
+.head-nav a:hover{color:var(--purple-d)}
+
+/* ---------- hero ---------- */
+.hero{padding:76px 0 72px}
+.hero-inner{display:grid; grid-template-columns:1.05fr .95fr; gap:56px; align-items:center}
+.eyebrow{margin:0 0 14px; font-size:.86rem; font-weight:700; color:var(--purple-d); letter-spacing:.01em}
+h1{font-size:clamp(2.1rem,4.1vw,3.35rem); margin-bottom:22px}
+.hl{color:var(--purple-d); background:linear-gradient(transparent 64%, #ffe9a8 64%); padding:0 2px}
+.lead{font-size:1.16rem; color:var(--ink2); max-width:33em; margin-bottom:0}
+.chips{list-style:none; display:flex; flex-wrap:wrap; gap:10px; padding:0; margin:26px 0 30px}
+.chips li{display:inline-flex; align-items:center; gap:8px; background:var(--card); border:1px solid var(--line); border-radius:999px; padding:7px 15px; font-size:.93rem; color:var(--ink2); font-weight:600}
+.chips li::before{content:""; width:7px; height:7px; border-radius:50%; background:var(--purple); flex:none}
+
+.btn{
+  display:inline-flex; align-items:center; gap:9px; font-family:inherit; font-size:1.02rem; font-weight:700;
+  color:#fff; background:var(--purple); border:0; border-radius:14px; padding:14px 26px;
+  text-decoration:none; cursor:pointer; box-shadow:0 4px 0 var(--purple-d);
+  transition:transform .12s ease, box-shadow .12s ease;
+}
+.btn:hover{transform:translateY(-1px); box-shadow:0 5px 0 var(--purple-d)}
+.btn:active{transform:translateY(2px); box-shadow:0 2px 0 var(--purple-d)}
+.btn:focus-visible{outline:3px solid #b79bf0; outline-offset:3px}
+
+.dyno-slot{
+  display:grid; place-content:center; justify-items:center; gap:12px; text-align:center;
+  min-height:360px; padding:28px; border:2px dashed #c6b4ec; border-radius:26px; background-color:#fff;
+  background-image:linear-gradient(#f2ecfd 1px, transparent 1px), linear-gradient(90deg, #f2ecfd 1px, transparent 1px);
+  background-size:26px 26px;
+}
+.slot-tag{display:inline-block; background:var(--purple-l); color:var(--purple-d); border-radius:999px; padding:6px 16px; font-size:.85rem; font-weight:700}
+.slot-note{margin:0; max-width:17em; font-size:.9rem; color:var(--ink3)}
+
+/* ---------- services ---------- */
+.services{background:#fff; border-top:1px solid var(--line); border-bottom:1px solid var(--line); padding:78px 0}
+.sec-head{max-width:34em; margin-bottom:10px}
+.sec-head h2{font-size:clamp(1.7rem,2.8vw,2.15rem)}
+.svc{display:grid; grid-template-columns:1fr 1fr; gap:60px; align-items:center; padding:48px 0}
+.svc + .svc{border-top:1px solid var(--line)}
+.num{display:inline-grid; place-items:center; width:36px; height:36px; border-radius:11px; background:var(--purple-l); color:var(--purple-d); font-weight:800; font-size:1.02rem}
+.svc h3{font-size:1.55rem; margin:16px 0 12px}
+.svc-copy p{color:var(--ink2); margin-bottom:12px}
+.svc-copy p:last-child{margin-bottom:0}
+
+/* ---------- mock cards ---------- */
+.mock{background:#fbf9ff; border:1px solid var(--line); border-radius:20px; padding:20px; box-shadow:0 12px 30px rgba(70,35,140,.07)}
+.mock-top{display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:16px}
+.mock-chip{font-size:.72rem; font-weight:700; background:#fff3d1; color:#8a5b00; border-radius:999px; padding:2px 10px}
+.mock-title{font-size:.84rem; color:var(--ink3)}
+.mock-row{display:flex; align-items:center; gap:14px}
+.mock-dyno{flex:none; width:66px; height:66px; border:2px dashed #cdbdf0; border-radius:15px; display:grid; place-items:center; font-size:.72rem; color:var(--ink3); background:#fff}
+.mock-voice{flex:1; display:flex; align-items:center; gap:10px; background:#fff; border:1px solid var(--line); border-radius:12px; padding:11px 13px}
+.play{width:0; height:0; flex:none; border-style:solid; border-width:7px 11px 7px 0; border-color:transparent var(--purple) transparent transparent}
+.bars{flex:1; display:flex; align-items:center; gap:3px; height:22px}
+.bars i{display:block; width:3px; border-radius:2px; background:#cbb9f0}
+.bars i:nth-child(1){height:7px}.bars i:nth-child(2){height:14px}.bars i:nth-child(3){height:20px}
+.bars i:nth-child(4){height:10px}.bars i:nth-child(5){height:17px}.bars i:nth-child(6){height:22px}
+.bars i:nth-child(7){height:12px}.bars i:nth-child(8){height:18px}.bars i:nth-child(9){height:8px}
+.bars i:nth-child(10){height:15px}.bars i:nth-child(11){height:9px}.bars i:nth-child(12){height:13px}
+.mock-time{font-size:.76rem; color:var(--ink3); flex:none}
+.mock-line{margin:14px 0 0; font-size:.9rem; color:var(--ink2)}
+.mock-line b{color:var(--purple-d)}
+
+.mock-q{margin:4px 0 18px; text-align:center; font-size:2rem; font-weight:800; direction:ltr; unicode-bidi:isolate}
+.opts{display:grid; grid-template-columns:1fr 1fr; gap:10px}
+.opt{display:flex; align-items:center; justify-content:center; gap:8px; background:#fff; border:2px solid var(--line); border-radius:12px; padding:10px; font-weight:700; font-size:1.05rem}
+.opt .tick{font-size:.9rem}
+.opt.ok{border-color:#bfe6cf; background:#f2fbf6; color:#15734a}
+.opt.bad{border-color:#f3c7c2; background:#fdf3f2; color:#b3352a}
+.mock-note{margin:16px 0 0; padding:11px 13px; border-inline-start:3px solid var(--purple); background:#fff; border-radius:10px; font-size:.89rem; color:var(--ink2)}
+.mock-note b{color:var(--purple-d)}
+
+.rep{list-style:none; padding:0; margin:0; display:grid; gap:11px}
+.rep li{display:grid; grid-template-columns:1fr 96px 92px; align-items:center; gap:10px; font-size:.88rem; color:var(--ink2)}
+.bar{display:block; height:8px; border-radius:999px; background:#ece5fa; overflow:hidden}
+.bar i{display:block; height:100%; border-radius:999px; background:var(--purple)}
+.rep-v{font-size:.8rem; color:var(--ink3)}
+
+/* ---------- cta ---------- */
+.cta{padding:84px 0; background:linear-gradient(158deg,#37146b,#6c3ad1 70%,#7d4ce0); color:#fff}
+.cta-inner{max-width:620px; margin:0 auto; text-align:center}
+.cta h2{font-size:clamp(1.8rem,3vw,2.3rem); margin-bottom:16px}
+.cta p{color:#e8ddff; font-size:1.06rem}
+.btn-lg{background:var(--gold); color:#3b2a05; box-shadow:0 4px 0 #c99a1e; margin-top:10px; font-size:1.08rem; padding:15px 30px}
+.btn-lg:hover{box-shadow:0 5px 0 #c99a1e}
+.btn-lg:active{box-shadow:0 2px 0 #c99a1e}
+.btn[disabled]{cursor:default}
+.soon{background:#4a3508; color:#ffd97a; border-radius:999px; padding:1px 10px; font-size:.76rem; font-weight:700}
+.cta-note{margin:18px auto 0; max-width:32em; font-size:.9rem; color:#d3c4f7}
+
+/* ---------- footer ---------- */
+.site-foot{border-top:1px solid var(--line); padding:26px 0}
+.foot-inner{display:flex; align-items:center; justify-content:space-between; gap:16px; font-size:.86rem; color:var(--ink3)}
+.foot-inner p{margin:0}
+
+/* ---------- phone ---------- */
+@media (max-width:760px){
+  .wrap{padding:0 20px}
+  .head-inner{padding-top:16px; padding-bottom:16px}
+  .head-nav{gap:16px}
+  .hero{padding:44px 0 46px}
+  .hero-inner{grid-template-columns:1fr; gap:34px}
+  .dyno-slot{min-height:250px; max-width:320px; margin:0 auto; width:100%}
+  .lead{font-size:1.08rem}
+  .services{padding:52px 0}
+  .svc{grid-template-columns:1fr; gap:26px; padding:36px 0}
+  .svc h3{font-size:1.35rem}
+  .opts{grid-template-columns:1fr}
+  .rep li{grid-template-columns:1fr 72px 84px; font-size:.83rem}
+  .cta{padding:58px 0}
+  .foot-inner{flex-direction:column; text-align:center}
+}
+</style>
+</head>
+<body>
+
+<header class="site-head">
+  <div class="wrap head-inner">
+    <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true">◈</span> دينو ماث</a>
+    <nav class="head-nav" aria-label="أقسام الصفحة">
+      <a href="#services">الخدمات</a>
+      <a href="#subscribe">اشترك</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero">
+    <div class="wrap hero-inner">
+      <div class="hero-copy">
+        <p class="eyebrow">ماث المرحلة الابتدائية</p>
+        <h1>ماث الابتدائي، بشرح <span class="hl">داينو</span></h1>
+        <p class="lead">دينو ماث منصة ماث للصفوف الرابع والخامس والسادس الابتدائي. داينو بيمشي مع الطالب درس درس: يشرحله الدرس، يسأله عليه، ولما يغلط بيرجع يشرحله النقطة اللي وقف عندها بطريقة تانية. وفي آخر الأسبوع بيوصلك تقرير تقراه في دقيقتين وتعرف ابنك واقف فين.</p>
+        <ul class="chips">
+          <li>شرح لكل درس في المنهج</li>
+          <li>أسئلة بتتصحح على طول</li>
+          <li>تقرير أسبوعي لولي الأمر</li>
+        </ul>
+        <a class="btn" href="#services">شوف إزاي بيشتغل</a>
+      </div>
+      <div class="hero-art">
+        <div class="dyno-slot">
+          <span class="slot-tag">مكان داينو</span>
+          <p class="slot-note">الكاركتر بيتحط هنا لما نخلص رسمه وحركته.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="services" id="services">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">الخدمات</p>
+        <h2>تلات حاجات المنصة بتعملها</h2>
+      </div>
+
+      <article class="svc">
+        <div class="svc-copy">
+          <span class="num">١</span>
+          <h3>داينو يشرح الدرس</h3>
+          <p>لكل درس في منهج الترم شرح كامل بصوت داينو بالمصري، بترتيب المنهج نفسه: درس ورا درس، من أول الترم لآخره.</p>
+          <p>الشرح مش فيديو: الكاركتر بيتحرك بالكود، فالصفحة خفيفة، والدرس بيفتح بسرعة على أي لابتوب أو موبايل.</p>
+        </div>
+        <div class="svc-art">
+          <div class="mock">
+            <div class="mock-top"><span class="mock-title">الدرس ٣ · الضرب في عدد من رقمين</span><span class="mock-chip">مثال</span></div>
+            <div class="mock-row">
+              <div class="mock-dyno">داينو</div>
+              <div class="mock-voice">
+                <span class="play" aria-hidden="true"></span>
+                <span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+                <span class="mock-time">٠:٤٨</span>
+              </div>
+            </div>
+            <p class="mock-line"><b>داينو:</b> قبل ما نضرب، خلينا نفتكر: لما نضرب في ١٠ بنحط صفر جنب الرقم. دلوقتي جرّب انت.</p>
+          </div>
+        </div>
+      </article>
+
+      <article class="svc">
+        <div class="svc-copy">
+          <span class="num">٢</span>
+          <h3>أسئلة بتتصحح على طول</h3>
+          <p>بعد الشرح أسئلة على الدرس. كل اختيار غلط ليه سبب متخزن في المنصة، فلما الطالب يختاره داينو يعرف هو غلط ليه، يعيد يشرح النقطة دي، وبعدها يجيب سؤال جديد عليها. مفيش طالب بيكمل وهو لسه مش فاهم.</p>
+          <p>والنقط بتتجمع مع كل درس، والطالب بيشوف ترتيبه بين طلبة مصر.</p>
+        </div>
+        <div class="svc-art">
+          <div class="mock">
+            <div class="mock-top"><span class="mock-title">سؤال على الدرس</span><span class="mock-chip">مثال</span></div>
+            <p class="mock-q">٦ × ٧ = ؟</p>
+            <div class="opts">
+              <span class="opt ok">٤٢ <span class="tick">✓</span></span>
+              <span class="opt bad">٣٦ <span class="tick">✕</span></span>
+            </div>
+            <p class="mock-note"><b>داينو:</b> ٣٦ دي جايه من ٦ × ٦. نرجع للجدول ونعدّها تاني، وبعدها سؤال جديد على نفس النقطة.</p>
+          </div>
+        </div>
+      </article>
+
+      <article class="svc">
+        <div class="svc-copy">
+          <span class="num">٣</span>
+          <h3>تقرير أسبوعي لولي الأمر</h3>
+          <p>آخر كل أسبوع بيوصلك تقرير بسيط: الطالب خلّص إيه، وفين بيتلخبط بالتحديد، وإيه اللي يتدرب عليه الأسبوع الجاي. مش درجات وخلاص، دي الصورة كاملة.</p>
+          <p>والواجب اللي بيرفعه الطالب بيراجعه حد من الفريق، والملاحظات بتدخل في التقرير.</p>
+        </div>
+        <div class="svc-art">
+          <div class="mock">
+            <div class="mock-top"><span class="mock-title">تقرير الأسبوع</span><span class="mock-chip">مثال</span></div>
+            <ul class="rep">
+              <li><span>الضرب في رقمين</span><span class="bar"><i style="width:88%"></i></span><span class="rep-v">تمام</span></li>
+              <li><span>القسمة المطولة</span><span class="bar"><i style="width:44%"></i></span><span class="rep-v">محتاج تدريب</span></li>
+              <li><span>المسائل الكلامية</span><span class="bar"><i style="width:66%"></i></span><span class="rep-v">بيتحسن</span></li>
+            </ul>
+            <p class="mock-line">٤ جلسات الأسبوع ده · ساعة و٥٠ دقيقة · أكتر نقطة محتاجة شغل: القسمة المطولة.</p>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="cta" id="subscribe">
+    <div class="wrap cta-inner">
+      <h2>تبدأ إمتى؟</h2>
+      <p>الاشتراك شهري، وبيفتح حساب الطالب لمدة شهر كامل. الدفع فودافون كاش أو محفظة، والحساب بيتفتح بعد ما نتأكد إن الدفعة وصلت.</p>
+      <button class="btn btn-lg" type="button" disabled aria-describedby="cta-note">اشترك <span class="soon">قريب</span></button>
+      <p class="cta-note" id="cta-note">الاشتراك لسه مش مفتوح: الدفع وتفعيل الحساب هو السيناريو اللي جاي في الشغل، ودي أول نسخة من الصفحة الرئيسية.</p>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-foot">
+  <div class="wrap foot-inner">
+    <span class="brand">دينو ماث</span>
+    <p>أول نسخة من الصفحة الرئيسية · ديسمبر ٢٠٢٦ · لسه بنبني</p>
+  </div>
+</footer>
+
+</body>
+</html>
