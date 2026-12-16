@@ -19,7 +19,7 @@
 <main class="wrap narrow">
   <div class="card">
     <h1 class="card-title">تسجيل حساب الطالب</h1>
-    <p class="muted">املا البيانات، وبعدها الحساب بيستنى تأكيد الدفع قبل ما الدروس تفتح.</p>
+    <p class="muted">املا البيانات، والحساب بيفتح على طول. بعدها بتختار باقة منهج الشهر اللي عايزه.</p>
 
     <p class="alert alert-bad" id="error" hidden></p>
 
@@ -44,7 +44,7 @@
         <label class="field">
           <span class="label">موبايل ولي الأمر</span>
           <input class="input ltr" type="tel" name="parent_phone" inputmode="numeric" placeholder="01xxxxxxxxx" maxlength="15" required>
-          <span class="hint">رقم تاني للتواصل وتأكيد الدفع</span>
+          <span class="hint">رقم تاني للتواصل</span>
         </label>
       </div>
 
@@ -60,8 +60,8 @@
 
       <label class="field">
         <span class="label">الباسورد</span>
-        <input class="input ltr" type="password" name="password" autocomplete="new-password" minlength="6" required>
-        <span class="hint">6 حروف أو أرقام على الأقل</span>
+        <input class="input ltr" type="password" name="password" autocomplete="new-password" minlength="6" maxlength="64" pattern="[A-Za-z0-9]{6,64}" required>
+        <span class="hint">6 حروف إنجليزي أو أرقام على الأقل — من غير عربي ولا رموز ولا مسافات</span>
       </label>
 
       <button class="btn btn-block" type="submit" id="submit-btn">تسجيل</button>
@@ -81,13 +81,27 @@ const form = document.getElementById('signup-form');
 const errorBox = document.getElementById('error');
 const submitBtn = document.getElementById('submit-btn');
 
+function showError(message) {
+  errorBox.textContent = message;
+  errorBox.hidden = false;
+  submitBtn.disabled = false;
+  submitBtn.textContent = 'تسجيل';
+}
+
 form.addEventListener('submit', async (event) => {
   event.preventDefault();
   errorBox.hidden = true;
+
+  const data = Object.fromEntries(new FormData(form).entries());
+  // نفس شرط السيرفر: حروف إنجليزي وأرقام بس
+  if (!/^[A-Za-z0-9]{6,64}$/.test(data.password || '')) {
+    showError('الباسورد لازم 6 حروف إنجليزي أو أرقام على الأقل، من غير عربي ولا رموز ولا مسافات.');
+    return;
+  }
+
   submitBtn.disabled = true;
   submitBtn.textContent = 'بنسجل...';
 
-  const data = Object.fromEntries(new FormData(form).entries());
   try {
     const res = await fetch('/api/signup', {
       method: 'POST',
@@ -96,18 +110,12 @@ form.addEventListener('submit', async (event) => {
     });
     const body = await res.json();
     if (!res.ok || !body.ok) {
-      errorBox.textContent = body.error || 'حصلت مشكلة، جرّب تاني.';
-      errorBox.hidden = false;
-      submitBtn.disabled = false;
-      submitBtn.textContent = 'تسجيل';
+      showError(body.error || 'حصلت مشكلة، جرّب تاني.');
       return;
     }
-    window.location.href = '/waiting.html';
+    window.location.href = body.next || '/curriculum';
   } catch (err) {
-    errorBox.textContent = 'مش قادرين نوصل للسيرفر. اتأكد إنه شغال وجرّب تاني.';
-    errorBox.hidden = false;
-    submitBtn.disabled = false;
-    submitBtn.textContent = 'تسجيل';
+    showError('مش قادرين نوصل للسيرفر. اتأكد إنه شغال وجرّب تاني.');
   }
 });
 </script>

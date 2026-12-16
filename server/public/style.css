@@ -115,3 +115,33 @@ form.inline{display:inline; margin:0}
   .table td:last-child{padding-top:12px; justify-content:flex-start}
   .table td:last-child::before{content:""}
 }
+
+/* ---------- المنهج: باقات ودروس ---------- */
+.pkg{margin-bottom:16px}
+.pkg-head{display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; margin-bottom:2px}
+.pkg-title{font-size:1.15rem}
+.pkg .muted{margin-bottom:0}
+.pill{display:inline-block; border-radius:999px; padding:4px 13px; font-size:.82rem; font-weight:700; border:1px solid}
+.pill-open{background:#f2fbf6; border-color:#bfe6cf; color:#15734a}
+.pill-locked{background:#fdf3f2; border-color:#f3c7c2; color:#b3352a}
+.term-line{margin:10px 0 0; font-weight:700; font-size:.9rem; color:var(--purple-d); background:var(--purple-l); border-radius:12px; padding:9px 13px}
+.lesson-list li .lesson-name{flex:1}
+.lesson-list li.is-locked{background:#fbfaf7; color:var(--ink3)}
+.lesson-list .lock-note{flex:none; font-size:.78rem; font-weight:700; color:#b3352a; background:#fdf3f2; border:1px solid #f3c7c2; border-radius:999px; padding:3px 11px}
+.lesson-list .open-note{flex:none; font-size:.78rem; font-weight:700; color:#15734a; background:#f2fbf6; border:1px solid #bfe6cf; border-radius:999px; padding:3px 11px}
+
+/* ---------- الأدمن: حساب وباقاته ---------- */
+.acct{border:1px solid var(--line); border-radius:16px; padding:16px 18px; margin-bottom:14px; background:#fff}
+.acct-head{display:flex; align-items:center; gap:10px; flex-wrap:wrap}
+.acct-name{font-size:1.05rem; font-weight:800}
+.acct-meta{font-size:.85rem; color:var(--ink3); margin:5px 0 12px}
+.pkg-rows{list-style:none; padding:0; margin:0; display:grid; gap:8px}
+.pkg-rows li{display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; border:1px solid var(--line); border-radius:12px; padding:9px 12px}
+.pkg-rows .pkg-name{font-weight:700}
+.pkg-rows .pkg-lessons{font-size:.82rem; color:var(--ink3); font-weight:400; margin-inline-start:6px}
+.pkg-rows .state-on{font-size:.85rem; font-weight:700; color:var(--green)}
+
+@media (max-width:760px){
+  .lesson-list li{flex-wrap:wrap}
+  .lesson-list .lock-note,.lesson-list .open-note{width:100%; text-align:center; margin-top:4px}
+}

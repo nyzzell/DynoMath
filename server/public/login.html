@@ -19,7 +19,7 @@
 <main class="wrap narrow">
   <div class="card">
     <h1 class="card-title">دخول الطالب</h1>
-    <p class="muted">بموبايل الطالب والباسورد.</p>
+    <p class="muted">بموبايل الطالب والباسورد. بعد الدخول بتشوف باقات المنهج.</p>
 
     <p class="alert alert-bad" id="error" hidden></p>
 
@@ -70,7 +70,7 @@ form.addEventListener('submit', async (event) => {
       submitBtn.textContent = 'دخول';
       return;
     }
-    window.location.href = body.access === 'active' ? '/lessons.html' : '/waiting.html';
+    window.location.href = body.next || '/curriculum';
   } catch (err) {
     errorBox.textContent = 'مش قادرين نوصل للسيرفر. اتأكد إنه شغال وجرّب تاني.';
     errorBox.hidden = false;
